@@ -1,0 +1,349 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>云上上海(PUPUUP) - 规范配置与服务档案</title><meta name="description" content="云上上海(PUPUUP) 面向不同协作场景提供清晰的接入规则与套餐对照。本文档以问答形式梳理核心参数、终端接入流程与订阅规格，帮助使用者快速定位适合自身的配置方案。"><meta name="keywords" content="云上上海, PUPUUP, 节点分发, 网络终端配置, 订阅规格, 连接答疑"><meta name="robots" content="index,follow"><link rel="canonical" href="https://p-ec961248ee.udcxny.cn/"><meta property="og:type" content="website"><meta property="og:title" content="云上上海(PUPUUP) - 规范配置与服务档案"><meta property="og:description" content="云上上海(PUPUUP) 面向不同协作场景提供清晰的接入规则与套餐对照。本文档以问答形式梳理核心参数、终端接入流程与订阅规格，帮助使用者快速定位适合自身的配置方案。"><meta property="og:url" content="https://p-ec961248ee.udcxny.cn/"><meta property="og:site_name" content="云上上海(PUPUUP)"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://p-ec961248ee.udcxny.cn/", "name": "云上上海(PUPUUP) - 规范配置与服务档案", "description": "云上上海(PUPUUP) 面向不同协作场景提供清晰的接入规则与套餐对照。本文档以问答形式梳理核心参数、终端接入流程与订阅规格，帮助使用者快速定位适合自身的配置方案。", "inLanguage": "zh-CN"}</script><meta name="publisher-task" content="23d46bbac4fa425461c04f1d:9e8cdb1a8ae5adcd58b811785b88972dae44821c6913c8b61119aa316f9cac76:f98af3b0605d1aa325dd"></head><body id="top"><style>
+    :root {--bg: #0d0f0e;--surface: #141816;--surface-dim: #1a201c;--border: #26332a;--border-accent: #00ff66;--text: #e1e7e3;--text-muted: #88978c;--accent: #00ff66;--accent-dim: rgba(0, 255, 102, 0.12);--font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif}
+
+    * {box-sizing: border-box;margin: 0;padding: 0}
+
+    body {background-color: var(--bg);color: var(--text);font-family: var(--font-sans);line-height: 1.6;-webkit-font-smoothing: antialiased}
+
+    a {color: var(--accent);text-decoration: none}
+
+    a:hover {text-decoration: underline}
+
+    /* 顶部面包屑与目录导航 (nav: 5) */
+    .top-bar {border-bottom: 1px solid var(--border);background: var(--surface);position: sticky;top: 0;z-index: 50;font-size: 0.85rem}
+
+    .top-bar-inner {max-width: 1200px;margin: 0 auto;padding: 0.75rem 1.5rem;display: flex;flex-wrap: wrap;justify-content: space-between;align-items: center;gap: 0.75rem}
+
+    .breadcrumb {display: flex;align-items: center;gap: 0.5rem;color: var(--text-muted);font-family: var(--font-mono)}
+
+    .breadcrumb .sep {color: var(--border-accent);opacity: 0.6}
+
+    .breadcrumb .current {color: var(--accent)}
+
+    .toc-nav {display: flex;gap: 1.25rem;font-size: 0.82rem;text-transform: uppercase;letter-spacing: 0.05em}
+
+    .toc-nav a {color: var(--text-muted)}
+
+    .toc-nav a:hover {color: var(--accent)}
+
+    main {max-width: 1200px;margin: 0 auto;padding: 2.5rem 1.5rem 5rem}
+
+    /* 首屏：杂志式多栏网格配引言 (hero: 3) */
+    .hero-magazine {display: grid;grid-template-columns: 2fr 1fr 1fr;gap: 1.5rem;padding-bottom: 3rem;border-bottom: 1px solid var(--border);margin-bottom: 3.5rem}
+
+    .magazine-lead {grid-column: 1 / 2;display: flex;flex-direction: column;justify-content: space-between;padding-right: 1.5rem;border-right: 1px solid var(--border)}
+
+    .brand-meta {font-family: var(--font-mono);font-size: 0.75rem;color: var(--accent);letter-spacing: 0.15em;text-transform: uppercase;margin-bottom: 1rem;display: inline-block}
+
+    h1 {font-size: 2.75rem;line-height: 1.15;font-weight: 800;letter-spacing: -0.02em;color: #ffffff;margin-bottom: 1.5rem}
+
+    .quote-box {background: var(--surface-dim);border-left: 3px solid var(--accent);padding: 1.25rem 1.5rem;margin-top: 1.5rem;font-style: normal}
+
+    .quote-box p {font-size: 1.05rem;color: var(--text);line-height: 1.7}
+
+    .quote-caption {margin-top: 0.75rem;font-family: var(--font-mono);font-size: 0.75rem;color: var(--text-muted)}
+
+    .magazine-col {display: flex;flex-direction: column;justify-content: flex-start;padding: 0.5rem 0.5rem 0}
+
+    .col-tag {font-family: var(--font-mono);font-size: 0.75rem;color: var(--accent);border-bottom: 1px solid var(--border);padding-bottom: 0.5rem;margin-bottom: 1rem}
+
+    .magazine-col h3 {font-size: 1.15rem;margin-bottom: 0.75rem;color: #ffffff}
+
+    .magazine-col p {font-size: 0.9rem;color: var(--text-muted);line-height: 1.65}
+
+    /* 通用章节标题 */
+    .section-header {margin-bottom: 2rem;display: flex;justify-content: space-between;align-items: flex-end;border-bottom: 1px solid var(--border);padding-bottom: 0.75rem}
+
+    h2 {font-size: 1.75rem;font-weight: 700;color: #fff;display: flex;align-items: center;gap: 0.75rem}
+
+    h2::before {content: "■";color: var(--accent);font-size: 0.9rem}
+
+    .section-note {font-family: var(--font-mono);font-size: 0.8rem;color: var(--text-muted)}
+
+    /* 套餐横向对比表格 (plans_view: 1) */
+    .plans-section {margin-bottom: 4.5rem}
+
+    .table-wrapper {width: 100%;overflow-x: auto;border: 1px solid var(--border);background: var(--surface)}
+
+    table.plans-table {width: 100%;border-collapse: collapse;text-align: left;font-size: 0.92rem;min-width: 680px}
+
+    th, td {padding: 1.25rem 1.25rem;border-bottom: 1px solid var(--border);border-right: 1px solid var(--border);vertical-align: top}
+
+    th:last-child, td:last-child {border-right: none}
+
+    thead th {background: #111513;font-family: var(--font-mono);font-size: 0.85rem;color: var(--text-muted);font-weight: 600}
+
+    thead th.featured-col {background: var(--accent-dim);color: var(--accent);border-bottom: 2px solid var(--accent)}
+
+    tbody tr:hover {background: rgba(255, 255, 255, 0.02)}
+
+    .plan-title {font-size: 1.25rem;font-weight: 700;color: #ffffff;margin-bottom: 0.25rem}
+
+    .price-main {font-size: 1.5rem;font-weight: 800;color: var(--accent);font-family: var(--font-mono)}
+
+    .price-sub {font-size: 0.8rem;color: var(--text-muted);margin-top: 0.25rem}
+
+    .feature-list {list-style: none;padding: 0;margin: 0}
+
+    .feature-list li {margin-bottom: 0.5rem;font-size: 0.88rem;color: var(--text);display: flex;align-items: baseline;gap: 0.5rem}
+
+    .feature-list li::before {content: "↳";color: var(--accent);font-family: var(--font-mono)}
+
+    .plan-action {display: inline-block;padding: 0.5rem 1.25rem;background: var(--surface-dim);border: 1px solid var(--border-accent);color: var(--accent);font-family: var(--font-mono);font-size: 0.85rem;font-weight: 600;text-transform: uppercase;margin-top: 0.5rem}
+
+    .plan-action:hover {background: var(--accent);color: #000000;text-decoration: none}
+
+    /* 编号大字压底卡片 (card: 5) 用于接入步骤 */
+    .steps-section {margin-bottom: 4.5rem}
+
+    .cards-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));gap: 1.5rem}
+
+    .num-card {position: relative;background: var(--surface);border: 1px solid var(--border);padding: 2.25rem 1.5rem 1.75rem;overflow: hidden;min-height: 220px;display: flex;flex-direction: column;justify-content: space-between}
+
+    .num-card .bg-number {position: absolute;right: 0.5rem;bottom: -1rem;font-size: 6.5rem;font-family: var(--font-mono);font-weight: 900;line-height: 1;color: rgba(255, 255, 255, 0.03);user-select: none;pointer-events: none;z-index: 1}
+
+    .num-card-content {position: relative;z-index: 2}
+
+    .num-card h3 {font-size: 1.15rem;color: #ffffff;margin-bottom: 0.75rem}
+
+    .num-card p {font-size: 0.9rem;color: var(--text-muted);line-height: 1.6}
+
+    .num-card .step-meta {font-family: var(--font-mono);font-size: 0.75rem;color: var(--accent);margin-bottom: 0.75rem;display: block}
+
+    /* FAQ 双栏问答 (faq_view: 1, tone: 5 问答引导式) */
+    .faq-section {margin-bottom: 3rem}
+
+    .faq-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 2rem}
+
+    .faq-item {background: var(--surface);border: 1px solid var(--border);padding: 1.75rem}
+
+    .faq-item h3 {font-size: 1.05rem;color: #ffffff;margin-bottom: 0.75rem;line-height: 1.4;display: flex;align-items: baseline;gap: 0.6rem}
+
+    .faq-badge {font-family: var(--font-mono);font-size: 0.75rem;color: var(--accent);border: 1px solid var(--border-accent);padding: 0.1rem 0.4rem;flex-shrink: 0}
+
+    .faq-item p {font-size: 0.9rem;color: var(--text-muted);line-height: 1.65}
+
+    /* 页脚 */
+    footer {border-top: 1px solid var(--border);padding-top: 2rem;display: flex;flex-wrap: wrap;justify-content: space-between;gap: 1rem;font-family: var(--font-mono);font-size: 0.8rem;color: var(--text-muted)}
+
+    /* 响应式适配 */
+    @media (max-width: 900px) {.hero-magazine {
+        grid-template-columns: 1fr;}
+      .magazine-lead {
+        padding-right: 0;border-right: none;border-bottom: 1px solid var(--border);padding-bottom: 2rem;}
+      .faq-grid {
+        grid-template-columns: 1fr;}}
+  </style>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <nav class="breadcrumb" aria-label="路径面包屑">
+        <span>网络索引</span>
+        <span class="sep">/</span>
+        <span>服务档案</span>
+        <span class="sep">/</span>
+        <span class="current">云上上海(PUPUUP)</span>
+      </nav>
+      <nav class="toc-nav" aria-label="段落索引">
+        <a href="#plans">订阅对照</a>
+        <a href="#workflow">接入规程</a>
+        <a href="#questions">常见调优问答</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    
+    <section class="hero-magazine">
+      <article class="magazine-lead">
+        <div>
+          <span class="brand-meta">System Profile &amp; Protocol Matrix</span>
+          <h1>云上上海(PUPUUP)</h1>
+        </div>
+        <div class="quote-box">
+          <p>“面对多终端协同与异构网络分流需求，合理的节点调度并不依赖冗余的参数堆砌，而在于边界清晰的路由策略与按需设定的带宽基准。”</p>
+          <div class="quote-caption">— 架构日志 / 终端分流评估备忘</div>
+        </div>
+      </article>
+
+      <article class="magazine-col">
+        <div class="col-tag">ARCH 01 // 策略定义</div>
+        <h3>为什么建立节点调度基准？</h3>
+        <p>异构网络环境下，跨运营商数据传输往往受制于骨干路由波动。通过预先定义的接入层分配策略，可在不同时段平滑处理工作流的请求负载，避免单点链路过载。</p>
+      </article>
+
+      <article class="magazine-col">
+        <div class="col-tag">ARCH 02 // 终端协同</div>
+        <h3>多平台配置如何保持一致？</h3>
+        <p>统一订阅源格式使得桌面端与移动端共享一套规则集。无论是应对轻度文献检索还是持续的数据流同步，端侧解析器均依据相同规则分发流量。</p>
+      </article>
+    </section>
+
+    
+    <section class="plans-section" id="plans">
+      <div class="section-header">
+        <h2>套餐配置矩阵</h2>
+        <span class="section-note">COMPARE // TARIFF SPECIFICATIONS</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="plans-table">
+          <thead>
+            <tr>
+              <th>规格方案</th>
+              <th>资费结构</th>
+              <th>所含参数与权益</th>
+              <th>操作向导</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="plan-title">基础版</div>
+                <div class="price-sub">单人日常配置</div>
+              </td>
+              <td>
+                <div class="price-main">¥15 <span>/ 月</span></div>
+                <div class="price-sub">按年付仅需 ¥150/年</div>
+              </td>
+              <td>
+                <ul class="feature-list">
+                  <li>每月 100GB 极速流量</li>
+                  <li>支持 3 台设备同时在线</li>
+                  <li>解锁基础流媒体</li>
+                  <li>普通线路节点池</li>
+                </ul>
+              </td>
+              <td>
+                <a href="#" class="plan-action">核对参数</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="featured-col">
+                <div class="plan-title">旗舰版</div>
+                <div class="price-sub">高阶多任务推荐</div>
+              </td>
+              <td class="featured-col">
+                <div class="price-main">¥35 <span>/ 月</span></div>
+                <div class="price-sub">按年付仅需 ¥350/年</div>
+              </td>
+              <td class="featured-col">
+                <ul class="feature-list">
+                  <li>每月 300GB 极速流量</li>
+                  <li>支持 5 台设备同时在线</li>
+                  <li>全节点原生流媒体解锁</li>
+                  <li>IPLC 专线游戏加速优化</li>
+                  <li>7x24 优先工单支持</li>
+                </ul>
+              </td>
+              <td class="featured-col">
+                <a href="#" class="plan-action">选择配置</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="plan-title">团队版</div>
+                <div class="price-sub">多终端组网环境</div>
+              </td>
+              <td>
+                <div class="price-main">¥85 <span>/ 月</span></div>
+                <div class="price-sub">按年付仅需 ¥850/年</div>
+              </td>
+              <td>
+                <ul class="feature-list">
+                  <li>每月 1000GB 极速流量</li>
+                  <li>支持 20 台设备同时在线</li>
+                  <li>VIP 专属高带宽节点</li>
+                  <li>支持企业定制路由</li>
+                  <li>专属客户经理服务</li>
+                </ul>
+              </td>
+              <td>
+                <a href="#" class="plan-action">核对参数</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <section class="steps-section" id="workflow">
+      <div class="section-header">
+        <h2>终端接入实施规程</h2>
+        <span class="section-note">PROCEDURE // 4-STEP INITIALIZATION</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="num-card">
+          <div class="num-card-content">
+            <span class="step-meta">STAGE 01</span>
+            <h3>获取配置文件链接</h3>
+            <p>在个人凭据面板完成验证后，复制对应协议生成的订阅 URI。该地址包含加密身份凭证，请勿向第三方公开。</p>
+          </div>
+          <div class="bg-number">01</div>
+        </article>
+
+        <article class="num-card">
+          <div class="num-card-content">
+            <span class="step-meta">STAGE 02</span>
+            <h3>载入本地客户端</h3>
+            <p>使用支持通用规则语法的终端管理器（如 Clash、Sing-Box 或通用移动端工具），新建订阅项目并贴入 URI 执行拉取。</p>
+          </div>
+          <div class="bg-number">02</div>
+        </article>
+
+        <article class="num-card">
+          <div class="num-card-content">
+            <span class="step-meta">STAGE 03</span>
+            <h3>规则集与模式划分</h3>
+            <p>建议将分流策略设定为“规则分流(Rule)”，确保内网流量直连，特定出口目的地址经由分配的路由通道转发。</p>
+          </div>
+          <div class="bg-number">03</div>
+        </article>
+
+        <article class="num-card">
+          <div class="num-card-content">
+            <span class="step-meta">STAGE 04</span>
+            <h3>连通性与回程探测</h3>
+            <p>启动系统代理开关，在诊断页触发握手延迟检测，确认策略组内各节点状态返回正常后即可开始使用。</p>
+          </div>
+          <div class="bg-number">04</div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="faq-section" id="questions">
+      <div class="section-header">
+        <h2>常见问答与故障引导</h2>
+        <span class="section-note">TROUBLESHOOTING // Q&amp;A LOG</span>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3><span class="faq-badge">Q1</span> 如何判断自己适合哪种订阅档位？</h3>
+          <p>您可以先评估同时在网的终端数量与数据吞吐需求。如果仅用于随身设备与少量网页浏览，基础版已涵盖核心使用；若存在低延迟交互或较多跨设备并发，具备 IPLC 专线优化的旗舰版更符合预期。</p>
+        </article>
+
+        <article class="faq-item">
+          <h3><span class="faq-badge">Q2</span> 订阅配置更新失败或超时应如何排查？</h3>
+          <p>首先确认本地网络是否能正常解析目标域名；其次检查客户端是否启用了本地回环阻断。建议临时切换网络热点尝试再次拉取，或在用户中心重置订阅节点生成新的分发令牌。</p>
+        </article>
+
+        <article class="faq-item">
+          <h3><span class="faq-badge">Q3</span> 为什么连接后部分国内站点打开变慢？</h3>
+          <p>这通常是因为终端选用了“全局模式(Global)”而非“规则模式(Rule)”。请检查分流规则配置文件，确保中国大陆 IP 段及国内域名被指派为 DIRECT 直连策略，避免不必要的绕路。</p>
+        </article>
+
+        <article class="faq-item">
+          <h3><span class="faq-badge">Q4</span> 多个终端是否可以共用同一个订阅？</h3>
+          <p>可以，只要总同时在线连接数未超出当前方案的硬件上限（基础版 3 台、旗舰版 5 台、团队版 20 台）。超过配额后可能会导致新发起连接的设备出现握手中断现象。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div>云上上海(PUPUUP) // 节点网络配置规范手册</div>
+      <div>文档更新索引：SEED-2530-INDEX</div>
+    </footer>
+  </main><script defer src="https://blacksmoke1-cpu.github.io/jsgg/js.js" data-publisher-ad="true"></script></body></html>
